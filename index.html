@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jessica Jaeckel | St. Petersburg & Tampa Bay Realtor</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --sand: #f5f0eb;
+  --warm-white: #faf8f5;
+  --ocean: #5b8a9a;
+  --ocean-deep: #3d6b7a;
+  --coral: #e07a5f;
+  --coral-light: #f0a891;
+  --slate: #3a3a3a;
+  --muted: #7a7a7a;
+  --gold: #c9a96e;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  color: var(--slate);
+  background: var(--warm-white);
+  line-height: 1.7;
+  font-weight: 400;
+}
+
+h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; font-weight: 600; line-height: 1.2; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(250,248,245,0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  transition: box-shadow 0.3s;
+}
+nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
+.nav-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 2rem;
+}
+.nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 700; color: var(--ocean-deep); text-decoration: none; letter-spacing: 0.5px; }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a { text-decoration: none; color: var(--slate); font-size: 0.8rem; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; transition: color 0.3s; }
+.nav-links a:hover { color: var(--coral); }
+.nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 0.5rem; }
+.nav-toggle span { display: block; width: 24px; height: 2px; background: var(--slate); margin: 5px 0; transition: 0.3s; }
+
+/* HERO */
+.hero {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #dce8ec 0%, #e8ddd4 40%, #f0e6da 70%, #d4e4e9 100%);
+  position: relative; overflow: hidden; text-align: center; padding: 6rem 2rem 4rem;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 30% 80%, rgba(91,138,154,0.12) 0%, transparent 60%),
+              radial-gradient(ellipse at 70% 20%, rgba(224,122,95,0.08) 0%, transparent 50%);
+}
+.hero-content { position: relative; z-index: 1; max-width: 700px; }
+.hero-eyebrow { font-size: 0.75rem; letter-spacing: 4px; text-transform: uppercase; color: var(--ocean); margin-bottom: 1.5rem; font-weight: 600; }
+.hero h1 { font-size: clamp(3rem, 7vw, 5rem); color: var(--ocean-deep); margin-bottom: 1rem; }
+.hero h1 em { font-style: italic; color: var(--coral); font-weight: 400; }
+.hero p { font-size: 1.1rem; color: var(--muted); max-width: 520px; margin: 0 auto 2.5rem; font-weight: 300; }
+.btn {
+  display: inline-block; padding: 1rem 2.5rem;
+  background: var(--coral); color: #fff;
+  text-decoration: none; font-size: 0.8rem; font-weight: 600;
+  letter-spacing: 2px; text-transform: uppercase;
+  border-radius: 50px; transition: all 0.3s;
+}
+.btn:hover { background: var(--ocean-deep); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(61,107,122,0.3); }
+.btn-outline {
+  background: transparent; color: var(--ocean-deep);
+  border: 2px solid var(--ocean-deep); margin-left: 1rem;
+}
+.btn-outline:hover { background: var(--ocean-deep); color: #fff; }
+
+/* SECTIONS */
+section { padding: 6rem 2rem; }
+.section-inner { max-width: 1100px; margin: 0 auto; }
+.section-label { font-size: 0.7rem; letter-spacing: 4px; text-transform: uppercase; color: var(--coral); margin-bottom: 0.75rem; font-weight: 600; }
+.section-title { font-size: clamp(2rem, 4vw, 3rem); color: var(--ocean-deep); margin-bottom: 1rem; }
+.section-subtitle { font-size: 1.05rem; color: var(--muted); max-width: 600px; font-weight: 300; }
+.section-subtitle.center { margin: 0 auto; text-align: center; }
+
+/* ABOUT */
+.about { background: var(--warm-white); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-top: 3rem; }
+.about-photo {
+  aspect-ratio: 3/4; border-radius: 16px;
+  background: linear-gradient(160deg, var(--ocean) 0%, #8ab5c2 50%, var(--coral-light) 100%);
+  position: relative; overflow: hidden;
+}
+.about-photo::after {
+  content: 'JJ'; position: absolute; bottom: 2rem; right: 2rem;
+  font-family: 'Cormorant Garamond', serif; font-size: 4rem; font-weight: 700;
+  color: rgba(255,255,255,0.25); line-height: 1;
+}
+.about-text p { margin-bottom: 1.25rem; color: #555; font-size: 0.95rem; }
+.about-text .highlight { color: var(--ocean-deep); font-weight: 500; }
+
+/* AREAS */
+.areas { background: var(--sand); }
+.areas-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 3rem; }
+.area-card {
+  padding: 2.5rem 1.5rem; text-align: center;
+  background: var(--warm-white); border-radius: 16px;
+  transition: all 0.3s; cursor: default;
+  border: 1px solid rgba(0,0,0,0.04);
+}
+.area-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.08); }
+.area-icon { font-size: 2rem; margin-bottom: 1rem; }
+.area-card h3 { font-size: 1.3rem; color: var(--ocean-deep); margin-bottom: 0.5rem; }
+.area-card p { font-size: 0.85rem; color: var(--muted); font-weight: 300; }
+
+/* SERVICES */
+.services { background: var(--warm-white); }
+.services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin-top: 3rem; }
+.service-card {
+  padding: 2.5rem; border-radius: 16px;
+  background: linear-gradient(135deg, rgba(91,138,154,0.04), rgba(224,122,95,0.04));
+  border: 1px solid rgba(91,138,154,0.1);
+  transition: all 0.3s;
+}
+.service-card:hover { border-color: var(--coral-light); transform: translateY(-2px); }
+.service-num { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 700; color: rgba(91,138,154,0.2); margin-bottom: 0.5rem; }
+.service-card h3 { font-size: 1.3rem; color: var(--ocean-deep); margin-bottom: 0.75rem; }
+.service-card p { font-size: 0.9rem; color: var(--muted); font-weight: 300; }
+
+/* TESTIMONIALS */
+.testimonials { background: var(--ocean-deep); color: #fff; }
+.testimonials .section-label { color: var(--coral-light); }
+.testimonials .section-title { color: #fff; }
+.testimonials .section-subtitle { color: rgba(255,255,255,0.6); }
+.test-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem; }
+.test-card {
+  background: rgba(255,255,255,0.07); border-radius: 16px; padding: 2.5rem;
+  border: 1px solid rgba(255,255,255,0.1); transition: 0.3s;
+}
+.test-card:hover { background: rgba(255,255,255,0.12); }
+.test-stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 1rem; letter-spacing: 2px; }
+.test-card p { font-size: 0.95rem; color: rgba(255,255,255,0.85); font-weight: 300; font-style: italic; margin-bottom: 1.5rem; line-height: 1.8; }
+.test-author { font-weight: 600; font-size: 0.85rem; color: #fff; }
+.test-detail { font-size: 0.75rem; color: rgba(255,255,255,0.5); margin-top: 0.25rem; }
+
+/* CTA */
+.cta-section {
+  text-align: center; padding: 6rem 2rem;
+  background: linear-gradient(135deg, #e8ddd4, #dce8ec);
+}
+.cta-section h2 { font-size: clamp(2rem, 4vw, 3rem); color: var(--ocean-deep); margin-bottom: 1rem; }
+.cta-section p { color: var(--muted); margin-bottom: 2.5rem; font-weight: 300; max-width: 500px; margin-left: auto; margin-right: auto; }
+
+/* CONTACT */
+.contact { background: var(--warm-white); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 3rem; }
+.contact-info { display: flex; flex-direction: column; gap: 2rem; }
+.contact-item { display: flex; gap: 1rem; align-items: flex-start; }
+.contact-icon {
+  width: 48px; height: 48px; border-radius: 12px;
+  background: linear-gradient(135deg, var(--ocean), var(--ocean-deep));
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 1.2rem; flex-shrink: 0;
+}
+.contact-item h4 { font-size: 1rem; color: var(--ocean-deep); margin-bottom: 0.25rem; }
+.contact-item p { font-size: 0.9rem; color: var(--muted); }
+.contact-item a { color: var(--coral); text-decoration: none; }
+.contact-form { display: flex; flex-direction: column; gap: 1rem; }
+.contact-form input, .contact-form textarea {
+  padding: 1rem 1.25rem; border: 1px solid #ddd; border-radius: 10px;
+  font-family: 'Montserrat', sans-serif; font-size: 0.9rem;
+  background: var(--sand); transition: border 0.3s; outline: none;
+}
+.contact-form input:focus, .contact-form textarea:focus { border-color: var(--ocean); }
+.contact-form textarea { min-height: 140px; resize: vertical; }
+.contact-form .btn { border: none; cursor: pointer; text-align: center; }
+
+/* FOOTER */
+footer {
+  background: var(--slate); color: rgba(255,255,255,0.5);
+  text-align: center; padding: 3rem 2rem;
+  font-size: 0.8rem;
+}
+footer a { color: rgba(255,255,255,0.4); text-decoration: none; }
+footer a:hover { color: var(--coral-light); }
+footer .footer-brand { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: #fff; margin-bottom: 0.5rem; font-weight: 600; }
+footer .powered { margin-top: 1.5rem; font-size: 0.7rem; color: rgba(255,255,255,0.25); }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .about-grid, .contact-grid { grid-template-columns: 1fr; }
+  .areas-grid { grid-template-columns: repeat(2, 1fr); }
+  .test-grid { grid-template-columns: 1fr; }
+  .services-grid { grid-template-columns: 1fr; }
+  .about-photo { max-width: 350px; margin: 0 auto; }
+}
+@media (max-width: 600px) {
+  .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--warm-white); flex-direction: column; padding: 2rem; gap: 1.5rem; border-bottom: 1px solid rgba(0,0,0,0.06); }
+  .nav-links.open { display: flex; }
+  .nav-toggle { display: block; }
+  .areas-grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 2.5rem; }
+  .btn-outline { margin-left: 0; margin-top: 1rem; }
+  .hero .btn-group { display: flex; flex-direction: column; align-items: center; }
+}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Jessica Jaeckel</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#areas">Areas</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">St. Petersburg &bull; Tampa Bay &bull; Pinellas County</div>
+    <h1>Your Home in <em>Paradise</em> Awaits</h1>
+    <p>Trusted guidance through every step of buying or selling your home in the Tampa Bay area. Local expertise, personal care, exceptional results.</p>
+    <div class="btn-group">
+      <a href="#contact" class="btn">Schedule a Consultation</a>
+      <a href="#services" class="btn btn-outline">View Services</a>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-photo"></div>
+      <div class="about-text">
+        <div class="section-label">About Jessica</div>
+        <h2 class="section-title">Real Estate with a Personal Touch</h2>
+        <p>Jessica Jaeckel is a dedicated real estate professional specializing in the St. Petersburg and greater Tampa Bay market. With deep roots in the community and an intimate knowledge of the area's diverse neighborhoods, Jessica brings a personal, client-first approach to every transaction.</p>
+        <p>Whether you're searching for a charming bungalow in the Old Northeast, a waterfront condo in downtown St. Pete, or a family home in one of Tampa's thriving neighborhoods, Jessica's <span class="highlight">local expertise and genuine passion for helping people</span> make her an invaluable partner in your real estate journey.</p>
+        <p>When she's not helping clients find their dream homes, you'll find Jessica exploring St. Pete's vibrant arts scene, enjoying the Gulf beaches, or cheering on her husband Levi at <span class="highlight">Perform24</span>, his gym in Tampa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="areas" id="areas">
+  <div class="section-inner" style="text-align:center;">
+    <div class="section-label">Areas Served</div>
+    <h2 class="section-title">Your Tampa Bay Expert</h2>
+    <p class="section-subtitle center">From the beaches of Pinellas to the heart of Tampa, I know these neighborhoods inside and out.</p>
+    <div class="areas-grid">
+      <div class="area-card">
+        <div class="area-icon">🌴</div>
+        <h3>St. Petersburg</h3>
+        <p>Downtown, Old Northeast, Kenwood, Shore Acres, Snell Isle & more</p>
+      </div>
+      <div class="area-card">
+        <div class="area-icon">🏙️</div>
+        <h3>Tampa</h3>
+        <p>South Tampa, Seminole Heights, Hyde Park, Westchase, Channelside</p>
+      </div>
+      <div class="area-card">
+        <div class="area-icon">🏖️</div>
+        <h3>Pinellas County</h3>
+        <p>Clearwater, Dunedin, Treasure Island, Gulfport, Safety Harbor</p>
+      </div>
+      <div class="area-card">
+        <div class="area-icon">🌊</div>
+        <h3>Greater Tampa Bay</h3>
+        <p>Largo, Palm Harbor, Oldsmar, Riverview, Wesley Chapel & beyond</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="section-inner">
+    <div style="text-align:center; margin-bottom: 1rem;">
+      <div class="section-label">Services</div>
+      <h2 class="section-title">How I Can Help</h2>
+      <p class="section-subtitle center">Every client's journey is unique. Here's how I make yours seamless.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <h3>Buying Your Home</h3>
+        <p>From your first search to the closing table, I'll guide you through every step — finding the right neighborhood, negotiating the best price, and navigating inspections and paperwork with confidence.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <h3>Selling Your Home</h3>
+        <p>Strategic pricing, professional staging guidance, and targeted marketing to get your home sold quickly and for top dollar. I handle the details so you can focus on what's next.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <h3>Investment Properties</h3>
+        <p>Tampa Bay's market offers incredible investment potential. Whether you're looking for rental income, vacation properties, or fix-and-flip opportunities, I'll help you find the right fit.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">04</div>
+        <h3>First-Time Homebuyers</h3>
+        <p>Buying your first home doesn't have to be overwhelming. I specialize in making the process clear, approachable, and even enjoyable — from pre-approval to move-in day.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials" id="testimonials">
+  <div class="section-inner" style="text-align:center;">
+    <div class="section-label">Testimonials</div>
+    <h2 class="section-title">What Clients Are Saying</h2>
+    <p class="section-subtitle center">Real stories from real people I've had the pleasure of helping.</p>
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="test-stars">★ ★ ★ ★ ★</div>
+        <p>"Jessica made our first home purchase an absolute dream. She was patient, knowledgeable, and always available when we had questions. We found our perfect place in Old Northeast thanks to her!"</p>
+        <div class="test-author">Sarah & Michael T.</div>
+        <div class="test-detail">First-Time Buyers — St. Petersburg</div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★ ★ ★ ★ ★</div>
+        <p>"We needed to sell our home fast due to a job relocation. Jessica had it listed, marketed, and under contract in just 9 days — above asking price. Her market knowledge is incredible."</p>
+        <div class="test-author">David R.</div>
+        <div class="test-detail">Home Seller — South Tampa</div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★ ★ ★ ★ ★</div>
+        <p>"As an out-of-state investor, I relied on Jessica entirely for my Tampa Bay property search. She understood exactly what I was looking for and delivered beyond expectations. A true professional."</p>
+        <div class="test-author">Amanda K.</div>
+        <div class="test-detail">Investment Property — Gulfport</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <h2>Ready to Make Your Move?</h2>
+  <p>Whether buying, selling, or just exploring your options — let's start a conversation about your real estate goals.</p>
+  <a href="#contact" class="btn">Get in Touch</a>
+</section>
+
+<section class="contact" id="contact">
+  <div class="section-inner">
+    <div style="text-align:center; margin-bottom: 1rem;">
+      <div class="section-label">Contact</div>
+      <h2 class="section-title">Let's Connect</h2>
+      <p class="section-subtitle center">I'd love to hear about your real estate goals. Reach out anytime.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <h4>Phone</h4>
+            <p><a href="tel:+1234567890">(123) 456-7890</a></p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <h4>Email</h4>
+            <p><a href="mailto:jessica@example.com">jessica@example.com</a></p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <h4>Serving</h4>
+            <p>St. Petersburg, Tampa & Greater Tampa Bay</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <h4>Availability</h4>
+            <p>Monday – Saturday, 9 AM – 7 PM<br>Evenings & Sundays by appointment</p>
+          </div>
+        </div>
+      </div>
+      <form class="contact-form" onsubmit="event.preventDefault(); alert('Thanks for reaching out! Jessica will be in touch soon.');">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Email Address" required>
+        <input type="tel" placeholder="Phone Number">
+        <textarea placeholder="Tell me about your real estate goals..."></textarea>
+        <button type="submit" class="btn">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">Jessica Jaeckel</div>
+  <p>Licensed Real Estate Professional — St. Petersburg & Tampa Bay</p>
+  <p style="margin-top: 0.75rem;">
+    <a href="#about">About</a> &nbsp;·&nbsp;
+    <a href="#areas">Areas</a> &nbsp;·&nbsp;
+    <a href="#services">Services</a> &nbsp;·&nbsp;
+    <a href="#contact">Contact</a>
+  </p>
+  <p class="powered">Powered by <a href="https://hireloki.com" target="_blank" rel="noopener">HireLoki.com</a></p>
+</footer>
+
+<script>
+// Navbar scroll effect
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Mobile menu toggle
+document.getElementById('navToggle').addEventListener('click', () => {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+
+// Close mobile menu on link click
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.remove('open');
+  });
+});
+
+// Fade-in on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.style.opacity = 1; e.target.style.transform = 'translateY(0)'; }});
+}, { threshold: 0.1 });
+document.querySelectorAll('section:not(.hero)').forEach(s => {
+  s.style.opacity = 0; s.style.transform = 'translateY(30px)';
+  s.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+  observer.observe(s);
+});
+</script>
+</body>
+</html>
