@@ -114,17 +114,30 @@ section { padding: 6rem 2rem; }
 
 /* AREAS */
 .areas { background: var(--sand); }
-.areas-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 3rem; }
+.areas-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem; }
 .area-card {
-  padding: 2.5rem 1.5rem; text-align: center;
-  background: var(--warm-white); border-radius: 16px;
-  transition: all 0.3s; cursor: default;
-  border: 1px solid rgba(0,0,0,0.04);
+  border-radius: 12px; overflow: hidden; position: relative;
+  aspect-ratio: 3/4; display: flex; align-items: flex-end;
+  cursor: pointer; transition: transform 0.3s;
+  background-size: cover; background-position: center;
 }
-.area-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.08); }
-.area-icon { font-size: 2rem; margin-bottom: 1rem; }
-.area-card h3 { font-size: 1.3rem; color: var(--ocean-deep); margin-bottom: 0.5rem; }
-.area-card p { font-size: 0.85rem; color: var(--muted); font-weight: 300; }
+.area-card:hover { transform: translateY(-4px); }
+.area-card:nth-child(1) { background-image: url('st-pete.jpg'); }
+.area-card:nth-child(2) { background-image: url('tampa.jpg'); }
+.area-card:nth-child(3) { background-image: url('pinellas.jpg'); }
+.area-card::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(transparent 30%, rgba(61,107,122,0.7));
+  z-index: 1;
+}
+.area-card::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(160deg, rgba(91,138,154,0.15), rgba(224,122,95,0.1));
+  z-index: 1;
+}
+.area-info { position: relative; z-index: 2; padding: 2rem; width: 100%; }
+.area-info h3 { color: #fff; font-size: 1.5rem; margin-bottom: 0.35rem; font-family: 'Cormorant Garamond', serif; }
+.area-info p { color: rgba(255,255,255,0.8); font-size: 0.9rem; font-weight: 300; }
 
 /* SERVICES */
 .services { background: var(--warm-white); }
@@ -202,7 +215,8 @@ footer .powered { margin-top: 1.5rem; font-size: 0.7rem; color: rgba(255,255,255
 /* RESPONSIVE */
 @media (max-width: 900px) {
   .about-grid, .contact-grid { grid-template-columns: 1fr; }
-  .areas-grid { grid-template-columns: repeat(2, 1fr); }
+  .areas-grid { grid-template-columns: 1fr; }
+  .area-card { aspect-ratio: 16/9; }
   .test-grid { grid-template-columns: 1fr; }
   .services-grid { grid-template-columns: 1fr; }
   .about-photo { max-width: 350px; margin: 0 auto; }
@@ -270,24 +284,13 @@ footer .powered { margin-top: 1.5rem; font-size: 0.7rem; color: rgba(255,255,255
     <p class="section-subtitle center">From the beaches of Pinellas to the heart of Tampa, I know these neighborhoods inside and out.</p>
     <div class="areas-grid">
       <div class="area-card">
-        <div class="area-icon">🌴</div>
-        <h3>St. Petersburg</h3>
-        <p>Downtown, Old Northeast, Kenwood, Shore Acres, Snell Isle & more</p>
+        <div class="area-info"><h3>St. Petersburg</h3><p>Downtown, Old Northeast, Kenwood, Shore Acres, Snell Isle & more</p></div>
       </div>
       <div class="area-card">
-        <div class="area-icon">🏙️</div>
-        <h3>Tampa</h3>
-        <p>South Tampa, Seminole Heights, Hyde Park, Westchase, Channelside</p>
+        <div class="area-info"><h3>Tampa</h3><p>South Tampa, Seminole Heights, Hyde Park, Westchase, Channelside</p></div>
       </div>
       <div class="area-card">
-        <div class="area-icon">🏖️</div>
-        <h3>Pinellas County</h3>
-        <p>Clearwater, Dunedin, Treasure Island, Gulfport, Safety Harbor</p>
-      </div>
-      <div class="area-card">
-        <div class="area-icon">🌊</div>
-        <h3>Greater Tampa Bay</h3>
-        <p>Largo, Palm Harbor, Oldsmar, Riverview, Wesley Chapel & beyond</p>
+        <div class="area-info"><h3>Pinellas County</h3><p>Clearwater, Dunedin, Treasure Island, Gulfport, Safety Harbor</p></div>
       </div>
     </div>
   </div>
